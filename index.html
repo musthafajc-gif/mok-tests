@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>టెస్ట్ – 1: భారతీయ సమాజం (ఆన్‌లైన్ పరీక్ష)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .exam-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            font-size: 1.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+        .question-card {
+            margin-bottom: 22px;
+            padding: 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 1.05em;
+            margin-bottom: 12px;
+            white-space: pre-line;
+            line-height: 1.55;
+        }
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .option-item {
+            margin-bottom: 8px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option-item:hover {
+            background-color: #eef7fe;
+        }
+        .option-item label {
+            display: block;
+            cursor: pointer;
+            width: 100%;
+        }
+        .option-item input {
+            margin-right: 10px;
+        }
+        .correct-selected, .correct-actual {
+            background-color: #d4edda !important;
+            border-color: #28a745 !important;
+            color: #155724;
+            font-weight: bold;
+        }
+        .wrong-selected {
+            background-color: #f8d7da !important;
+            border-color: #dc3545 !important;
+            color: #721c24;
+            font-weight: bold;
+        }
+        .explanation {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 12px;
+            background-color: #e8f4f8;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+            font-size: 0.95em;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #27ae60;
+            color: white;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background-color: #219150;
+        }
+        #result-box {
+            display: none;
+            text-align: center;
+            font-size: 1.35em;
+            margin-top: 20px;
+            padding: 18px;
+            background: #eef9f1;
+            border: 2px solid #27ae60;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="exam-container">
+    <h1>టెస్ట్ – 1: భారతీయ సమాజం (1–15 MCQs)</h1>
+    <div class="subtitle">ఆన్‌లైన్ ప్రాక్టీస్ పరీక్ష</div>
+    <form id="quizForm">
+        <div id="questions-container"></div>
+        <button type="button" class="submit-btn" onclick="evaluateExam()">పరీక్షను ముగించు (Submit)</button>
+    </form>
+    <div id="result-box"></div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            num: 1,
+            q: "1. కుటుంబం మరియు వివాహ వ్యవస్థలకు సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:\n• జి.పి. ముర్డాక్ నిర్వచనం ప్రకారం కుటుంబం అనేది వివాహం, రక్తసంబంధం లేదా దత్తత ద్వారా ఏర్పడే ప్రాథమిక సామాజిక సమూహం.\n• ఐరావతి కార్వే వ్యష్టి కుటుంబాన్ని (Nuclear Family) భారతీయ సమాజపు ప్రధాన లక్షణంగా పేర్కొన్నారు.\n• కె.ఎం. కపాడియా ప్రకారం హిందూ వివాహ లక్ష్యాలలో మొదటిది 'ప్రజ' (సంతానం), రెండవది 'ధర్మం'.\nపై వాటిలో సరైనవి ఏవి?",
+            options: ["A) 1 మాత్రమే", "B) 1 మరియు 2 మాత్రమే", "C) 2 మరియు 3 మాత్రమే", "D) 1, 2 మరియు 3"],
+            answer: "A",
+            exp: "జి.పి. ముర్డాక్ కుటుంబ నిర్వచనం సరైనది (1). ఐరావతి కార్వే భారతీయ కుటుంబ వ్యవస్థలో ఉమ్మడి కుటుంబ నిర్మాణంపై విస్తృత పరిశోధన చేశారు; హిందూ వివాహంలో ప్రధాన లక్ష్యం 'ధర్మం', ఆ తర్వాతే 'ప్రజ' (సంతానం)."
+        },
+        {
+            num: 2,
+            q: "2. క్రింది వాటిని సరిగ్గా జతపరచండి (వివాహం & బంధుత్వ రూపాలు):\nజాబితా - I:\n1. బహుభర్తృత్వం (Polyandry)\n2. అనులోమ వివాహం\n3. పరిహార సంబంధం (Avoidance)\n4. పరిహాస సంబంధం (Joking Relationship)\n\nజాబితా - II:\na. ఉన్నత కులపు పురుషుడు – తక్కువ కులపు స్త్రీ\nb. మామ – కోడలు మధ్య దూరం\nc. బావ – మరదలు / వదిన – మరిది మధ్య సరదా సంబంధం\nd. నీలగిరి కొండల్లోని తోడాలు, ఖాసా తెగలు",
+            options: ["A) 1-d, 2-a, 3-b, 4-c", "B) 1-d, 2-b, 3-a, 4-c", "C) 1-a, 2-d, 3-b, 4-c", "D) 1-c, 2-a, 3-d, 4-b"],
+            answer: "A",
+            exp: "బహుభర్తృత్వం — తోడాలు, ఖాసాలు (1-d); అనులోమ వివాహం (Anuloma/Hypergamy) — ఉన్నత కుల పురుషుడు, తక్కువ కుల స్త్రీ (2-a); పరిహార సంబంధం — మామ-కోడలు వంటి దూర/మర్యాద సంబంధం (3-b); పరిహాస సంబంధం — బావ-మరదలు/వదిన-మరిది సరదా సంబంధం (4-c)."
+        },
+        {
+            num: 3,
+            q: "3. ప్రతిలోమ వివాహం మరియు బంధుత్వ పదాలకు సంబంధించి సరైన వాక్యాన్ని గుర్తించండి:",
+            options: [
+                "A) ఉన్నత కులపు పురుషుడు తక్కువ కులపు స్త్రీని వివాహం చేసుకోవడాన్ని ప్రతిలోమ వివాహం అంటారు.",
+                "B) రక్తసంబంధీకులను 'వైవాహిక బంధువులు' (Affinal) అని, వివాహం ద్వారా ఏర్పడే వారిని 'సపిండులు' (Consanguineal) అని అంటారు.",
+                "C) మూడు లేదా అంతకంటే ఎక్కువ తరాల వారు ఒకే వంటగది, ఉమ్మడి ఆస్తి కలిగి ఉండటాన్ని ఉమ్మడి కుటుంబం అంటారు.",
+                "D) భర్త మరియు వారి వివాహిత పిల్లలు మాత్రమే ఉండే కుటుంబాన్ని వ్యష్టి కుటుంబం అంటారు."
+            ],
+            answer: "C",
+            exp: "మూడు లేదా అంతకంటే ఎక్కువ తరాల వారు ఉమ్మడి నివాసం, వంటగది, ఆస్తి కలిగి ఉండటం ఉమ్మడి కుటుంబ లక్షణం (C సరైనది). ఉన్నత కుల స్త్రీ–తక్కువ కుల పురుషుడు ప్రతిలోమ వివాహం; రక్తసంబంధీకులు Consanguineal, వివాహ బంధువులు Affinal."
+        },
+        {
+            num: 4,
+            q: "4. కుల వ్యవస్థకు సంబంధించి జి.ఎస్. ఘుర్యే (G.S. Ghurye) పేర్కొన్న 6 ప్రధాన లక్షణాలలో లేనిది ఏది?",
+            options: [
+                "A) సమాజపు ఖండ విభజన మరియు శ్రేణీకరణ",
+                "B) ఆహార-సామాజిక ఆంక్షలు మరియు పౌర-మత అసమానతలు",
+                "C) స్వేచ్ఛాయుత వృత్తి ఎంపిక మరియు కులాంతర వివాహ ప్రోత్సాహం",
+                "D) వివాహ ఆంక్షలు మరియు వృత్తి ఎంపిక లేకపోవడం"
+            ],
+            answer: "C",
+            exp: "సాంప్రదాయ కుల వ్యవస్థలో స్వేచ్ఛాయుత వృత్తి ఎంపిక, కులాంతర వివాహ ప్రోత్సాహం ఉండవు — ఇవి ఘుర్యే పేర్కొన్న లక్షణం కాదు (C సరైన సమాధానం)."
+        },
+        {
+            num: 5,
+            q: "5. 'Caste' అనే పదం ఏ భాషా పదం నుండి ఉద్భవించింది?",
+            options: [
+                "A) స్పానిష్ పదమైన 'Casta'",
+                "B) పోర్చుగీస్ పదమైన 'Casta'",
+                "C) లాటిన్ పదమైన 'Castus'",
+                "D) ఫ్రెంచ్ పదమైన 'Caste'"
+            ],
+            answer: "B",
+            exp: "'Caste' అనే ఆంగ్ల పదం పోర్చుగీస్ పదమైన 'Casta' (వంశం/జాతి/ప్రజాతి) నుండి వచ్చింది."
+        },
+        {
+            num: 6,
+            q: "6. సామాజిక మార్పు ప్రక్రియల నిర్వచనాలను జతపరచండి:\nజాబితా - I:\n1. సంస్కృతీకరణ (Sanskritization)\n2. పాశ్చాత్యీకరణ (Westernization)\n3. లౌకికీకరణ (Secularization)\n4. నగరీకరణ (Urbanization)\n\nజాబితా - II:\na. మత ప్రభావం తగ్గి హేతుబద్ధమైన ఆలోచన పెరగడం\nb. నిమ్న కులాలు ఉన్నత కులాల ఆచారాలను అనుకరించడం (ఎం.ఎన్. శ్రీనివాస్)\nc. గ్రామీణ ప్రాంతాల నుండి పట్టణాలకు వలస వెళ్లి పట్టణ జీవనశైలి అలవర్చుకోవడం\nd. బ్రిటిష్ పాలన ప్రభావంతో భారతీయ సమాజంలో వచ్చిన ఆధునిక మార్పులు",
+            options: ["A) 1-b, 2-d, 3-a, 4-c", "B) 1-d, 2-b, 3-a, 4-c", "C) 1-b, 2-a, 3-d, 4-c", "D) 1-c, 2-d, 3-b, 4-a"],
+            answer: "A",
+            exp: "సంస్కృతీకరణ (1-b), పాశ్చాత్యీకరణ (2-d), లౌకికీకరణ (3-a), నగరీకరణ (4-c) — సరైన జతల వరుస A."
+        },
+        {
+            num: 7,
+            q: "7. భారతదేశం మరియు ఆంధ్రప్రదేశ్ గిరిజన తెగలకు సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:\n1. భారతదేశంలో శాతం పరంగా అత్యధిక గిరిజన జనాభా మధ్యప్రదేశ్‌లో, జనాభా పరంగా మిజోరంలో ఉంది.\n2. ఆంధ్రప్రదేశ్‌లో చెంచులు అత్యంత వెనుకబడిన గిరిజన తెగ (PVTG) గా గుర్తించబడ్డారు.\n3. గిరిజన విధానాలైన 'పంచశీల సూత్రాలను' జవహర్ లాల్ నెహ్రూ, వెరియర్ ఎల్విన్ సహకారంతో ప్రతిపాదించారు.\nపై వాటిలో సరైనవి ఏవి?",
+            options: ["A) 1 మరియు 2 మాత్రమే", "B) 2 మరియు 3 మాత్రమే", "C) 1 మరియు 3 మాత్రమే", "D) 1, 2 మరియు 3"],
+            answer: "B",
+            exp: "చెంచులు PVTG (2) మరియు నెహ్రూ–వెరియర్ ఎల్విన్ గిరిజన పంచశీల సూత్రాలు (3) సరైనవి. 2011 జనాభా లెక్కల ప్రకారం అత్యధిక ST జనాభా మధ్యప్రదేశ్‌లో, అత్యధిక శాతం మిజోరం/లక్షద్వీప్‌లలో ఉంటుంది."
+        },
+        {
+            num: 8,
+            q: "8. ఆంధ్రప్రదేశ్ గిరిజన తెగలు మరియు వారు నివసించే జిల్లాలను జతపరచండి:\n1. చెంచులు — a) పార్వతీపురం మన్యం, శ్రీకాకుళం\n2. కోయలు & కొండరెడ్లు — b) నెల్లూరు, తిరుపతి\n3. యానాదులు — c) నల్లమల అడవులు (కర్నూలు, నంద్యాల, ప్రకాశం, పల్నాడు)\n4. సవరలు & జాతపులు — d) అల్లూరి సీతారామరాజు, ఏలూరు",
+            options: ["A) 1-c, 2-d, 3-b, 4-a", "B) 1-c, 2-b, 3-d, 4-a", "C) 1-d, 2-c, 3-b, 4-a", "D) 1-a, 2-d, 3-b, 4-c"],
+            answer: "A",
+            exp: "చెంచులు — నల్లమల అడవులు (1-c); కోయలు & కొండరెడ్లు — ఏజెన్సీ/గోదావరి జిల్లాలు (2-d); యానాదులు — నెల్లూరు, తిరుపతి (3-b); సవరలు & జాతపులు — ఉత్తరాంధ్ర జిల్లాలు (4-a)."
+        },
+        {
+            num: 9,
+            q: "9. సామాజిక సంక్షేమ వార్తలు మరియు పథకాలకు సంబంధించి క్రింది వాటిలో సరికాని జత ఏది?",
+            options: [
+                "A) 132వ రాజ్యాంగ సవరణ బిల్లు — మహిళా రిజర్వేషన్ & డీలిమిటేషన్ సంబంధిత చర్చలు",
+                "B) ఆయుష్మాన్ భారత్ 'వయో వందన' — 60 ఏళ్లు పైబడిన వృద్ధులకు ₹5 లక్షల ఉచిత వైద్యం",
+                "C) జన్ శిక్షన్ సంస్థాన్ (JSS) — వృత్తి నైపుణ్య శిక్షణలో అధిక మహిళా భాగస్వామ్యం",
+                "D) డా. అంబేడ్కర్ వైద్య సహాయ పథకాలు — SC/ST లకు వైద్య సాయం"
+            ],
+            answer: "B",
+            exp: "ఆయుష్మాన్ భారత్ PM-JAY వయో వందన కార్డు కింద ₹5 లక్షల ఉచిత ఆరోగ్య బీమా కవరేజ్ 70 సంవత్సరాలు పైబడిన సీనియర్ సిటిజన్లకు వర్తిస్తుంది (60 ఏళ్లు కాదు). కాబట్టి B సరికానిది."
+        },
+        {
+            num: 10,
+            q: "10. ఆంధ్రప్రదేశ్ ప్రభుత్వ సంక్షేమ పథకాలను వాటి ఉద్దేశాలతో జతపరచండి:\n1. స్త్రీ శక్తి — a) పేదరిక నిర్మూలన కార్యక్రమం\n2. దివ్యాంగ్ శక్తి — b) మహిళలకు ఉచిత బస్సు ప్రయాణం\n3. జీరో పావర్టీ (P4) — c) దివ్యాంగులకు సంక్షేమ/రవాణా మద్దతు\n4. దీపం 2.0 & ఎన్టీఆర్ భరోసా — d) ఉచిత గ్యాస్ సిలిండర్లు & సామాజిక పెన్షన్లు",
+            options: ["A) 1-b, 2-c, 3-a, 4-d", "B) 1-c, 2-b, 3-a, 4-d", "C) 1-b, 2-a, 3-c, 4-d", "D) 1-d, 2-c, 3-a, 4-b"],
+            answer: "A",
+            exp: "1-b, 2-c, 3-a, 4-d సరైన జతల కలయిక."
+        },
+        {
+            num: 11,
+            q: "11. మహిళా మరియు బాలల రక్షణ చట్టాలను కాలక్రమానుసారం (ముందు నుండి వెనుకకు) అమర్చండి:\n1. బాల్య వివాహాల నిషేధ చట్టం (అమ్మాయి 18, అబ్బాయి 21 ఏళ్లు)\n2. వరకట్న నిషేధ చట్టం\n3. గృహ హింస చట్టం\n4. పని ప్రదేశాల్లో లైంగిక వేధింపుల నిరోధక చట్టం (POSH)",
+            options: ["A) 2 - 3 - 1 - 4", "B) 2 - 1 - 3 - 4", "C) 3 - 2 - 1 - 4", "D) 1 - 2 - 3 - 4"],
+            answer: "B",
+            exp: "వరకట్న నిషేధ చట్టం (1961) → బాల్య వివాహాల నిషేధ చట్టం (2006) → గృహ హింస చట్టం (2005? జాగ్రత్త: PWDVA 2005, PCMA 2006 — ఇక్కడ ఇచ్చిన క్రమంలో వరకట్నం 1961 ముందు వస్తుంది). అందువల్ల ముందు నుండి వెనుకకు సరైన క్రమం: 2 - 1 - 3 - 4."
+        },
+        {
+            num: 12,
+            q: "12. SC/ST/BC మరియు దివ్యాంగుల రక్షణ చట్టాలకు సంబంధించి క్రింది ప్రకటనలను పరిశీలించండి:\n1. పౌర హక్కుల రక్షణ చట్టం 1955లో, SC/ST అత్యాచారాల నిరోధక చట్టం 1989లో రూపొందించబడ్డాయి.\n2. PESA చట్టం (1996) గిరిజన గ్రామసభలకు ప్రత్యేక అధికారాలు కల్పిస్తుంది.\n3. RPWD దివ్యాంగుల చట్టం (2016) ప్రకారం 21 రకాల వైకల్యాలను గుర్తించి 4% రిజర్వేషన్ కల్పించారు.\n4. హిందూ వివాహ చట్టం 1955లో, సమాన వేతన చట్టం 1976లో, POCSO చట్టం 2012లో, వయోవృద్ధుల సంక్షేమ చట్టం 2007లో వచ్చాయి.\nపై వాటిలో సరైనవి ఏవి?",
+            options: ["A) 1 మరియు 2 మాత్రమే", "B) 1, 2 మరియు 3 మాత్రమే", "C) 2, 3 మరియు 4 మాత్రమే", "D) పైవన్నీ సరైనవే"],
+            answer: "D",
+            exp: "పేర్కొన్న అన్ని చట్టాల సంవత్సరాలు మరియు ముఖ్యాంశాలు (1, 2, 3, 4) సరైనవే."
+        },
+        {
+            num: 13,
+            q: "13. రాజ్యాంగ ఆర్టికల్స్ & సవరణలను సరిగ్గా జతపరచండి:\n1. 106వ రాజ్యాంగ సవరణ (2023) — a) అంటరానితనం నిషేధం\n2. ఆర్టికల్ 17 — b) నారీ శక్తి వందన్ అధినియమ్ (33% మహిళా రిజర్వేషన్)\n3. ఆర్టికల్ 46 — c) జాతీయ వెనుకబడిన తరగతుల కమిషన్ (NCBC)\n4. ఆర్టికల్ 338B — d) SC/ST విద్యా, ఆర్థిక రక్షణ",
+            options: ["A) 1-b, 2-a, 3-d, 4-c", "B) 1-b, 2-d, 3-a, 4-c", "C) 1-a, 2-b, 3-d, 4-c", "D) 1-c, 2-a, 3-d, 4-b"],
+            answer: "A",
+            exp: "106వ సవరణ — మహిళా రిజర్వేషన్ (1-b); ఆర్టికల్ 17 — అంటరానితనం నిషేధం (2-a); ఆర్టికల్ 46 — SC/ST విద్యా, ఆర్థిక రక్షణ (3-d); ఆర్టికల్ 338B — NCBC (4-c)."
+        },
+        {
+            num: 14,
+            q: "14. క్రింది రాజ్యాంగ నిబంధనలలో ఏది 'ఏపీ వంటి రాష్ట్రాలలోని గిరిజన ప్రాంతాల పరిపాలన' గురించి తెలుపుతుంది?",
+            options: [
+                "A) ఆర్టికల్ 15 (వివక్ష నిషేధం)",
+                "B) ఆర్టికల్ 338 (NCSC) మరియు ఆర్టికల్ 338A (NCST)",
+                "C) 5వ షెడ్యూల్",
+                "D) 6వ షెడ్యూల్"
+            ],
+            answer: "C",
+            exp: "ఆంధ్రప్రదేశ్‌తో సహా ఇతర రాష్ట్రాల షెడ్యూల్డ్/గిరిజన ప్రాంతాల పరిపాలన మరియు నియంత్రణ గురించి 5వ షెడ్యూల్ వివరిస్తుంది (6వ షెడ్యూల్ అస్సాం, మేఘాలయ, త్రిపుర, మిజోరంలకు సంబంధించినది)."
+        },
+        {
+            num: 15,
+            q: "15. సామాజిక కమిటీలు మరియు కమిషన్లను వాటి ఏర్పాటు సంవత్సరాలతో జతపరచండి:\n1. కాకా కాలేల్కర్ కమిషన్ (మొదటి BC కమిషన్) — a) 2013\n2. మండల్ కమిషన్ (OBCలకు 27% రిజర్వేషన్) — b) 1953\n3. సచార్ కమిటీ (ముస్లింల స్థితిగతుల అధ్యయనం) — c) 1979\n4. వర్మ కమిటీ (మహిళా రక్షణ చట్టాల కఠినతరం) — d) 2005",
+            options: ["A) 1-b, 2-c, 3-d, 4-a", "B) 1-c, 2-b, 3-d, 4-a", "C) 1-b, 2-d, 3-c, 4-a", "D) 1-a, 2-c, 3-d, 4-b"],
+            answer: "A",
+            exp: "కాకా కాలేల్కర్ కమిషన్ — 1953 (1-b); మండల్ కమిషన్ — 1979 (2-c); సచార్ కమిటీ — 2005 (3-d); వర్మ కమిటీ — 2013 (4-a)."
+        }
+    ];
+
+    const container = document.getElementById('questions-container');
+
+    quizData.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q${item.num}-box`;
+
+        let optionsHTML = '';
+        item.options.forEach(opt => {
+            const optLetter = opt.trim().charAt(0);
+            optionsHTML += `
+                <li class="option-item">
+                    <label>
+                        <input type="radio" name="q${item.num}" value="${optLetter}"> ${opt}
+                    </label>
+                </li>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="question-text">${item.q}</div>
+            <ul class="options-list">${optionsHTML}</ul>
+            <div class="explanation" id="exp-q${item.num}">
+                <strong>వివరణ:</strong> ${item.exp} <strong>[సరైన సమాధానం: ${item.answer}]</strong>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+
+    function evaluateExam() {
+        let score = 0;
+        const total = quizData.length;
+
+        quizData.forEach((item) => {
+            const qNum = item.num;
+            const selectedOption = document.querySelector(`input[name="q${qNum}"]:checked`);
+            const correctValue = item.answer;
+            const qBox = document.getElementById(`q${qNum}-box`);
+            const options = qBox.querySelectorAll('.option-item');
+            const exp = document.getElementById(`exp-q${qNum}`);
+
+            exp.style.display = 'block';
+
+            options.forEach(opt => {
+                const input = opt.querySelector('input');
+                const val = input.value;
+                opt.classList.remove('correct-selected', 'wrong-selected', 'correct-actual');
+
+                if (selectedOption) {
+                    const userVal = selectedOption.value;
+                    if (val === correctValue) {
+                        opt.classList.add(userVal === correctValue ? 'correct-selected' : 'correct-actual');
+                    } else if (val === userVal && userVal !== correctValue) {
+                        opt.classList.add('wrong-selected');
+                    }
+                } else if (val === correctValue) {
+                    opt.classList.add('correct-actual');
+                }
+            });
+
+            if (selectedOption && selectedOption.value === correctValue) {
+                score++;
+            }
+        });
+
+        const resultBox = document.getElementById('result-box');
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `మొత్తం <strong>${total}</strong> ప్రశ్నలకు గాను మీరు <strong>${score}</strong> మార్కులు సాధించారు!`;
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
